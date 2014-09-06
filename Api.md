@@ -16,13 +16,13 @@
 
 ## <a name="crude-class">Crude Class</a>
 
-Crude exposes a constructor, otherwise known as a *Class*.
+Crude exposes a constructor, otherwise known as a *Class*. For the purposes of this documentation the Crude Constructor will be referred to with a capital C `Crude` while the Crude instance with a small C `crude`.
 
 ### <a name="instantiation">Crude Instantiation</a>
 
 The Crude constructor requires two arguments with an optional third, it returns a new instance of Crude.
 
-> ### crude(route, controller, optExpressApp)
+> ### Crude(route, controller, optExpressApp)
 >
 >    * **route** `string` The route we want the CRUD routes to apply on.
 >    * **controller** `Object` An Object containing the controlling methods as described in the [Crude Controller](#crude-controller).
@@ -33,10 +33,10 @@ The Crude constructor requires two arguments with an optional third, it returns 
 Example:
 
 ```js
-var crude = require('crude');
+var Crude = require('crude');
 
 
-var userCrude = crude('/user', controller);
+var userCrude = Crude('/user', controller);
 ```
 
 **[ [⬆] ](#TOC)**
@@ -72,7 +72,7 @@ Any value returned by the controller methods will be used as output by Crude to 
 Crude offers the `crude.CrudeOps` enumeration for all the operations that can be performed, use it on the Success and Error handlers, here are the available key/values:
 
 ```js
-crude.CrudOps = {
+Crude.CrudOps = {
   CREATE: 'create',
   READ: 'read',
   READ_ONE: 'readOne',
