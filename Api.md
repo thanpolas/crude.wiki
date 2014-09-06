@@ -10,6 +10,9 @@
     1. [Configure Crude](#config)
     1. [Adding Routes](#crude-routes)
         1. [Routes Added by Crude](#crude-routes-added)
+    1. [Crude Middleware](#middleware)
+    1. [The Success Handler](#onSuccess)
+    1. [The Error Handler](#onError)
 
 ## <a name="crude-class">Crude Class</a>
 
@@ -153,4 +156,99 @@ For each given base route on Crude instantiation the following routes will be ad
 * DELETE `baseUrl/:id` Will perform a Delete operation.
 
 All requests are expected to be JSON formated and accept a JSON response.
+
+If any or the operations returns an empty result then Crude sends an HTTP 404 code.
+
+**[[⬆]](#TOC)**
+
+### <a name="middleware">Crude Middleware</a>
+
+The CRUD methods are publicly exposed by Crude, although you should not invoke them manually they do offer functionality by allowing middleware to be added. Here is how to add middleware for each specific CRUD Operation:
+
+* `crude.create.use(middleware)` Add middleware for the create operation.
+* `crude.readOne.use(middleware)` Add middleware for the readOne operation.
+* `crude.readList.use(middleware)` Add middleware for the readList operation.
+* `crude.update.use(middleware)` Add middleware for the update operation.
+* `crude.delete.use(middleware)` Add middleware for the delete operation.
+
+Each middleware will get invoked in the order it was defined and always before the final controller method. The middleware will get two arguments, the Request and Response objects.
+
+```js
+userCrude.readOne.use(function(req, res) {
+    if (!req.user) {
+        throw new Error('Not Authorized');
+    }
+});
+```
+
+If you'd like your middleware to be asynchronous then _you need to return a Promise_.
+
+```js
+userCrude.readOne.use(function(req, res) {
+    return new Promise(function(resolve, reject) {
+        db.query(req.params.id)
+            .then(function(result) {
+                if(result.allow) {
+                    resolve();
+                } else {
+                    reject(new Error('not allowed'));
+                }
+            })
+            .catch(reject);
+    });
+});
+```
+
+To apply the same middleware to all Operations you may use the `crude.use()` method:
+
+> ### crude.use(middleware)
+>
+>    * **middleware** `Function(req, res)` The middleware.
+>
+> *Returns* `self` The crude instance for chaining.
+
+
+
+**[[⬆]](#TOC)**
+
+### <a name="onSuccess">The Success Handler</a>
+
+You may override the default success handler for all CRUD operations with a custom one.
+
+> ### crude.onSuccess(callback)
+>
+>    * **callback** `Function(req, res, operation, httpCode, result)` The Success handler.
+>
+> *Returns* `self` The crude instance for chaining.
+
+The callback will be invoked with the following arguments
+
+* **req** `Object` The express Request Object.
+* **res** `Object` The express Response Object.
+* **operation** `crude.CrudOps` The operation, a value from the [Crude CrudOps enumeration](#crude-enum).
+* **httpCode** `number` The suggested HTTP code to use.
+* **result** `*` The result as provided by the Controller method.
+
+**[[⬆]](#TOC)**
+
+### <a name="onError">The Error Handler</a>
+
+You may override the default error handler for all CRUD operations with a custom one.
+
+> ### crude.onError(callback)
+>
+>    * **callback** `Function(req, res, operation, httpCode, err)` The Error handler.
+>
+> *Returns* `self` The crude instance for chaining.
+
+The callback will be invoked with the following arguments
+
+* **req** `Object` The express Request Object.
+* **res** `Object` The express Response Object.
+* **operation** `crude.CrudOps` The operation, a value from the [Crude CrudOps enumeration](#crude-enum).
+* **httpCode** `number` The suggested HTTP code to use.
+* **err** `Error` The error object.
+
+**[[⬆]](#TOC)**
+
 
