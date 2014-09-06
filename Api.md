@@ -76,3 +76,35 @@ crude.CrudOps = {
 ```
 
 **[[⬆]](#TOC)**
+
+
+
+```js
+// Configure Crude, default values
+domainCrude.config({
+    // Map the ID visible in URLs to a DB attribute.
+    idField: 'id',
+
+    // Define this key so 'from' & 'to' params query the right attribute
+    dateField: 'createdAt',
+
+    // Set to true to check if user owns the item.
+    ownUser: false,
+
+    // required by "ownUser" the property in the request object that represents
+    // the user id.
+    ownUserRequestProperty: null,
+
+    // required by "ownUser" the schema attribute that represents the user id.
+    ownUserSchemaProperty: null,
+
+    // Set to false to not paginate.
+    pagination: true,
+
+    // Callback to set the pagination query.
+    paginateQuery: null,
+
+    // Default item to limit to on pagination.
+    paginateLimit: 6,
+});
+```
