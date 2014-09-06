@@ -39,7 +39,7 @@ var crude = require('crude');
 var userCrude = crude('/user', controller);
 ```
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ### <a name="crude-controller">The Crude Controller</a>
 
