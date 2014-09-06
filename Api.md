@@ -65,7 +65,7 @@ The Crude constructor requires a controller to use for invoking the right method
 
 Any value returned by the controller methods will be used as output by Crude to the requesting client. __To perform asynchronous operations a Promise should be returned__.
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ### <a name="crude-enum">Crude Available Enumerations</a>
 
@@ -82,7 +82,7 @@ crude.CrudOps = {
 };
 ```
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ## <a name="crude-instance">The Crude Instance</a>
 
@@ -127,7 +127,7 @@ userCrude.config({
 });
 ```
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ### <a name="crude-routes">Adding Routes</a>
 
@@ -159,7 +159,7 @@ All requests are expected to be JSON formated and accept a JSON response.
 
 If any or the operations returns an empty result then Crude sends an HTTP 404 code.
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ### <a name="middleware">Crude Middleware</a>
 
@@ -209,7 +209,7 @@ To apply the same middleware to all Operations you may use the `crude.use()` met
 
 
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ### <a name="onSuccess">The Success Handler</a>
 
@@ -229,7 +229,7 @@ The callback will be invoked with the following arguments
 * **httpCode** `number` The suggested HTTP code to use.
 * **result** `*` The result as provided by the Controller method.
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 ### <a name="onError">The Error Handler</a>
 
@@ -249,6 +249,6 @@ The callback will be invoked with the following arguments
 * **httpCode** `number` The suggested HTTP code to use.
 * **err** `Error` The error object.
 
-**[[⬆]](#TOC)**
+**[ [⬆] ](#TOC)**
 
 
