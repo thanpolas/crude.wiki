@@ -131,7 +131,9 @@ userCrude.config({
 
 ### <a name="crude-routes">Adding Routes</a>
 
-If the express instance is not available at the moment when you instantiate Crude you may add it later on in your applications booting life-cycle. Whenever an express instance is available to Crude, it will add the CRUD REST routes. To add the express instance after Crude instantiation use the `addRoutes` method:
+If the express instance is not available at the moment when you instantiate Crude you may add it later on in your application's booting life-cycle. 
+
+To add the express instance after Crude instantiation use the `addRoutes` method:
 
 > ### crude.addRoute(expressApp)
 >
@@ -141,7 +143,7 @@ If the express instance is not available at the moment when you instantiate Crud
 
 #### <a name="crude-routes-added">Routes Added by Crude</a>
 
-For each given base route on Crude instantiation the following routes will be added:
+Whenever an express instance is defined, Crude will add the CRUD REST routes. For each given base route the following routes will be added:
 
 * POST `baseUrl` Will perform a new item creation, returns HTTP Code 201.
     * Use the body to pass the desired data to use for the resource creation.
