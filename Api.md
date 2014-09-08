@@ -99,7 +99,7 @@ Each new Crude instance has the following methods available.
 >       * **paginateQuery** `function(request)` Optionally define a callback that returns the pagination query based on the provided Request object by Express.
 >       * **paginateLimit** `number` *Default*: `6` How many items to show per page on pagination.
 >
-> *Returns* `self` The crude instance for chaining.
+> *Returns* `Promise` Configuration is an asynchronous operation.
 
 Example:
 
@@ -151,7 +151,8 @@ Whenever an express instance is defined, Crude will add the CRUD REST routes. Fo
     * You may add additional query options on the Read List operation as Query fields in the requested url. e.g. **GET** `baseUrl?color=red`. 
     * To perform a date range query use the keywords `from` and `to` with a value that evaluates to a datetime.
     * In the case of pagination the query keywords `page` and `show` are used to enforce current page position.
-    * In the case of pagination the response will contain the `Link` HTTP Header for indicating relationships between resources. It is based on the [RFC5988](http://tools.ietf.org/html/rfc5988), using the [httplink package](https://github.com/thanpolas/httplink)
+    * In the case of pagination the response will contain the `Link` HTTP Header for indicating relationships between resources. It is based on the [RFC5988](http://tools.ietf.org/html/rfc5988), using the [httplink package](https://github.com/thanpolas/httplink).
+    * In the case of pagination the HTTP header `X-query-total` will be populated with the total result count of the current query.
 * GET `baseUrl/:id` Will perform a Read One item operation.
 * POST `baseUrl/:id` Will perform an Update operation.
     * Use the body to pass the desired data with which to perform the update.
