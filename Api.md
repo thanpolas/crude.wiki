@@ -99,7 +99,7 @@ Each new Crude instance has the following methods available.
 >       * **paginateQuery** `function(request)` Optionally define a callback that returns the pagination query based on the provided Request object by Express.
 >       * **paginateLimit** `number` *Default*: `6` How many items to show per page on pagination.
 >
-> *Returns* `Promise` Configuration is an asynchronous operation.
+> *Returns* `self` Chain-able.
 
 Example:
 
@@ -154,13 +154,17 @@ Whenever an express instance is defined, Crude will add the CRUD REST routes. Fo
     * In the case of pagination the response will contain the `Link` HTTP Header for indicating relationships between resources. It is based on the [RFC5988](http://tools.ietf.org/html/rfc5988), using the [httplink package](https://github.com/thanpolas/httplink).
     * In the case of pagination the HTTP header `X-query-total` will be populated with the total result count of the current query.
 * GET `baseUrl/:id` Will perform a Read One item operation.
-* POST `baseUrl/:id` Will perform an Update operation.
+* PUT `baseUrl/:id` Will perform an Update operation, expected to update the entirety of the resource.
+    * Use the body to pass the desired data with which to perform the update.
+* PATCH `baseUrl/:id` Will perform an Update operation, expected to update partial attributes of the resource.
     * Use the body to pass the desired data with which to perform the update.
 * DELETE `baseUrl/:id` Will perform a Delete operation.
 
 All requests are expected to be JSON formated and accept a JSON response.
 
 If any or the operations returns an empty result then Crude sends an HTTP 404 code.
+
+HTTP methods were mapped based on [RFC7231 Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content: HTTP Method Definitions](http://tools.ietf.org/html/rfc7231#section-4.3).
 
 **[ [⬆] ](#TOC)**
 
