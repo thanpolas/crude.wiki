@@ -181,28 +181,10 @@ The CRUD methods are publicly exposed by Crude, although you should not invoke t
 Each middleware will get invoked in the order it was defined and always before the final controller method. The middleware will get two arguments, the Request and Response objects.
 
 ```js
-userCrude.readOne.use(function(req, res) {
+userCrude.readOne.use(function(req, res, next) {
     if (!req.user) {
-        throw new Error('Not Authorized');
+        next('Not Authorized');
     }
-});
-```
-
-If you'd like your middleware to be asynchronous then _you need to return a Promise_.
-
-```js
-userCrude.readOne.use(function(req, res) {
-    return new Promise(function(resolve, reject) {
-        db.query(req.params.id)
-            .then(function(result) {
-                if(result.allow) {
-                    resolve();
-                } else {
-                    reject(new Error('not allowed'));
-                }
-            })
-            .catch(reject);
-    });
 });
 ```
 
@@ -213,8 +195,6 @@ To apply the same middleware to all Operations you may use the `crude.use()` met
 >    * **middleware** `Function(req, res)` The middleware.
 >
 > *Returns* `self` The crude instance for chaining.
-
-
 
 **[ [⬆] ](#TOC)**
 
