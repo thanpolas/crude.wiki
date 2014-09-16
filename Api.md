@@ -204,7 +204,7 @@ To apply the same middleware to all Operations you may use the `crude.use()` met
 
 ### <a name="query-middleware">Crude Query Middleware</a>
 
-Crude provides the ability to add middleware right after the Query has been constructed and before the actual controller operation is invoked. Use these type of middleware to intercept and augment, validate or manipulate the queries performed compared to the *Request* and *Response* expressJS objects:
+Crude will construct a Query which will get passed on to the corresponding controller method. The Query will vary based on each method and the client's filtering parameters. You have the ability to manipulate this Query right before the controller method is invoked using the Query Middleware:
 
 * `crude.readOneQuery.use(middleware)` Add query middleware for the readOne operation.
 * `crude.readListQuery.use(middleware)` Add query middleware for the readList operation.
