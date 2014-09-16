@@ -11,6 +11,7 @@
     1. [Adding Routes](#crude-routes)
         1. [Routes Added by Crude](#crude-routes-added)
     1. [Crude Middleware](#middleware)
+    1. [Crude Query Middleware](#query-middleware)
     1. [The Success Handler](#onSuccess)
     1. [The Error Handler](#onError)
 
@@ -170,7 +171,7 @@ HTTP methods were mapped based on [RFC7231 Hypertext Transfer Protocol (HTTP/1.1
 
 ### <a name="middleware">Crude Middleware</a>
 
-The CRUD methods are publicly exposed by Crude, although you should not invoke them manually they do offer functionality by allowing middleware to be added. Here is how to add middleware for each specific CRUD Operation:
+The CRUD methods are exposed as middleware arrays by Crude, you may use them to add middleware. Here is how to do it for each specific CRUD Operation:
 
 * `crude.create.use(middleware)` Add middleware for the create operation.
 * `crude.readOne.use(middleware)` Add middleware for the readOne operation.
@@ -184,8 +185,11 @@ Each middleware will get invoked in the order it was defined and always before t
 userCrude.readOne.use(function(req, res, next) {
     if (!req.user) {
         next('Not Authorized');
+    } else {
+        next();
     }
-});
+})
+    .use(middleware); // Chainable
 ```
 
 To apply the same middleware to all Operations you may use the `crude.use()` method:
@@ -195,6 +199,50 @@ To apply the same middleware to all Operations you may use the `crude.use()` met
 >    * **middleware** `Function(req, res)` The middleware.
 >
 > *Returns* `self` The crude instance for chaining.
+
+**[ [⬆] ](#TOC)**
+
+### <a name="query-middleware">Crude Query Middleware</a>
+
+Crude provides the ability to add middleware right after the Query has been constructed and before the actual controller operation is invoked. Use these type of middleware to intercept and augment, validate or manipulate the queries performed compared to the *Request* and *Response* expressJS objects:
+
+* `crude.readOneQuery.use(middleware)` Add query middleware for the readOne operation.
+* `crude.readListQuery.use(middleware)` Add query middleware for the readList operation.
+* `crude.updateQuery.use(middleware)` Add query middleware for the update operation.
+* `crude.deleteQuery.use(middleware)` Add query middleware for the delete operation.
+
+Each middleware will get invoked in the order it was defined and always before the final controller method. The middleware will get three arguments, the *Query*, *Request* and *Response* objects. 
+
+```js
+userCrude.readOneQuery.use(function(query, req, res) {
+    // enforce user owns the records read
+    query.userId = req.user.id;
+})
+```
+
+The Query middleware are constructed using the [Middlewarify package][middlewarify] so if you want to introduce asynchronicity you need to return a Promise/A+ compatible object:
+
+```js
+userCrude.deleteQuery.use(function(query, req, res) {
+    return new Promise(function(resolve, reject) {
+        db.query(query, function(err, res) {
+            if (res.deleted) {
+                reject('Record already deleted');
+            } else {
+                resolve();
+            }
+        });
+    });
+});
+
+```
+
+To apply the same Query Middleware to all Operations you may use the `crude.useQuery()` method:
+
+> ### crude.useQuery(middleware)
+>
+>    * **middleware** `Function(query, req, res)` The middleware.
+>
 
 **[ [⬆] ](#TOC)**
 
@@ -239,3 +287,4 @@ The callback will be invoked with the following arguments
 **[ [⬆] ](#TOC)**
 
 
+[middlewarify]: https://github.com/thanpolas/middlewarify
