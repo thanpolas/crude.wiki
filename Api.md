@@ -11,7 +11,8 @@
     1. [Adding Routes](#crude-routes)
         1. [Routes Added by Crude](#crude-routes-added)
     1. [Crude Middleware](#middleware)
-    1. [Crude Query Middleware](#query-middleware)
+        1. [Crude Express Middleware](#express-middleware)
+        1. [Crude Query Middleware](#query-middleware)
     1. [The Success Handler](#onSuccess)
     1. [The Error Handler](#onError)
 
@@ -171,6 +172,10 @@ HTTP methods were mapped based on [RFC7231 Hypertext Transfer Protocol (HTTP/1.1
 
 ### <a name="middleware">Crude Middleware</a>
 
+Crude offers two type of Middleware, [Express-Type Middleware](#express-middleware) that apply on routes and [Query-Type Middleware](#query-middleware) that allow you to manipulate the Query right before the controller method is invoked.
+
+#### <a name="express-middleware">Crude Express Middleware</a>
+
 The CRUD methods are exposed as middleware arrays by Crude, you may use them to add middleware. Here is how to do it for each specific CRUD Operation:
 
 * `crude.create.use(middleware)` Add middleware for the create operation.
@@ -194,7 +199,7 @@ userCrude.readOne.use(function(req, res, next) {
 
 To apply the same middleware to all Operations you may use the `crude.use()` method:
 
-> ### crude.use(middleware)
+> #### crude.use(middleware)
 >
 >    * **middleware** `Function(req, res)` The middleware.
 >
@@ -202,7 +207,7 @@ To apply the same middleware to all Operations you may use the `crude.use()` met
 
 **[ [⬆] ](#TOC)**
 
-### <a name="query-middleware">Crude Query Middleware</a>
+#### <a name="query-middleware">Crude Query Middleware</a>
 
 Crude will construct a Query which will get passed on to the corresponding controller method. The Query will vary based on each method and the client's filtering parameters. You have the ability to manipulate this Query right before the controller method is invoked using the Query Middleware:
 
@@ -239,7 +244,7 @@ userCrude.deleteQuery.use(function(query, req, res) {
 
 To apply the same Query Middleware to all Operations you may use the `crude.useQuery()` method:
 
-> ### crude.useQuery(middleware)
+> #### crude.useQuery(middleware)
 >
 >    * **middleware** `Function(query, req, res)` The middleware.
 >
