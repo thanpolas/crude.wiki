@@ -100,7 +100,7 @@ Each new Crude instance has the following methods available.
 >       * **pagination** `boolean` *Default*: `true` Define if the Read Operation will perform a pagination or read all records.
 >       * **paginateQuery** `function(request)` Optionally define a callback that returns the pagination query based on the provided Request object by Express.
 >       * **paginateLimit** `number` *Default*: `6` How many items to show per page on pagination.
->
+>       * **multiSepKey** `string` *Default*: `,` Separator for multiple filter items, used in GET queries (`/endpoint?id=abc,def`).
 > *Returns* `self` Chain-able.
 
 Example:
@@ -155,6 +155,8 @@ Whenever an express instance is defined, Crude will add the CRUD REST routes. Fo
     * In the case of pagination the query keywords `page` and `show` are used to enforce current page position.
     * In the case of pagination the response will contain the `Link` HTTP Header for indicating relationships between resources. It is based on the [RFC5988](http://tools.ietf.org/html/rfc5988), using the [httplink package](https://github.com/thanpolas/httplink).
     * In the case of pagination the HTTP header `X-query-total` will be populated with the total result count of the current query.
+    * You may query for multiple items by separating with a comma or whatever you set in the `multiSepKey` option.
+        * `baseUrl?id=abc,def`
 * GET `baseUrl/:id` Will perform a Read One item operation.
 * PUT `baseUrl/:id` Will perform an Update operation, expected to update the entirety of the resource.
     * Use the body to pass the desired data with which to perform the update.
