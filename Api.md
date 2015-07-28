@@ -166,7 +166,8 @@ Whenever an express instance is defined, Crude will add the CRUD REST routes. Fo
 
 All requests are expected to be JSON formated and accept a JSON response.
 
-If any or the operations returns an empty result then Crude sends an HTTP 404 code.
+> If the *Read One* operation returns an empty result then Crude sends an HTTP 404 code.
+> If *Read* or *Read Limit* operations returns an empty result then Crude sends an HTTP 200 code.
 
 HTTP methods were mapped based on [RFC7231 Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content: HTTP Method Definitions](http://tools.ietf.org/html/rfc7231#section-4.3).
 
