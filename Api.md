@@ -101,6 +101,7 @@ Each new Crude instance has the following methods available.
 >       * **paginateQuery** `function(request)` Optionally define a callback that returns the pagination query based on the provided Request object by Express.
 >       * **paginateLimit** `number` *Default*: `6` How many items to show per page on pagination.
 >       * **multiSepKey** `string` *Default*: `,` Separator for multiple filter items, used in GET queries (`/endpoint?id=abc,def`).
+>       * **multiQueryAnd** `boolean` *Default*: `false` Set to true to use the `AND` operator on multiple filter items query instead of the default `OR`.
 > *Returns* `self` Chain-able.
 
 Example:
@@ -157,6 +158,7 @@ Whenever an express instance is defined, Crude will add the CRUD REST routes. Fo
     * In the case of pagination the HTTP header `X-query-total` will be populated with the total result count of the current query.
     * You may query for multiple items by separating with a comma or whatever you set in the `multiSepKey` option.
         * `baseUrl?id=abc,def`
+        * The multiple items are queried using the `OR` operator by default, if you need the `AND` operator you need to set the option `multiQueryAnd` to true.
 * GET `baseUrl/:id` Will perform a Read One item operation.
 * PUT `baseUrl/:id` Will perform an Update operation, expected to update the entirety of the resource.
     * Use the body to pass the desired data with which to perform the update.
