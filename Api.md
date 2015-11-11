@@ -153,7 +153,8 @@ Whenever an express instance is defined, Crude will add the CRUD REST routes. Fo
 * GET `baseUrl` Will perform a Read List operation, either paginating or fetching all the records based on configuration.
     * You may add additional query options on the Read List operation as Query fields in the requested url. e.g. **GET** `baseUrl?color=red`. 
     * To perform a date range query use the keywords `from` and `to` with a value that evaluates to a datetime.
-    * In the case of pagination the query keywords `page` and `show` are used to enforce current page position.
+    * In the case of pagination the query keyword `page` is used to enforce current page position.
+    * In the case of pagination the query keyword `show` will ask how many records to show.
     * In the case of pagination the response will contain the `Link` HTTP Header for indicating relationships between resources. It is based on the [RFC5988](http://tools.ietf.org/html/rfc5988), using the [httplink package](https://github.com/thanpolas/httplink).
     * In the case of pagination the HTTP header `X-query-total` will be populated with the total result count of the current query.
     * You may query for multiple items by separating with a comma or whatever you set in the `multiSepKey` option.
