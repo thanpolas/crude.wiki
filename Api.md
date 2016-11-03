@@ -100,6 +100,7 @@ Each new Crude instance has the following methods available.
 >       * **pagination** `boolean` *Default*: `true` Define if the Read Operation will perform a pagination or read all records.
 >       * **paginateQuery** `function(request)` Optionally define a callback that returns the pagination query based on the provided Request object by Express.
 >       * **paginateLimit** `number` *Default*: `6` How many items to show per page on pagination.
+>       * **maxPaginateLimit** `number` *Default*: `100` Maximum allowed items to show per page, set to 0 for no limit.
 >       * **multiSepKey** `string` *Default*: `,` Separator for multiple filter items, used in GET queries (`/endpoint?id=abc,def`).
 >       * **multiQueryAnd** `boolean` *Default*: `false` Set to true to use the `AND` operator on multiple filter items query instead of the default `OR`.
 > *Returns* `self` Chain-able.
