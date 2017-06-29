@@ -110,7 +110,7 @@ Example:
 ```js
 var crude = require('crude');
 
-var userCrude = crude('/user', controller, expressApp);
+var userCrude = crude('/user', controller);
 
 // Configure Crude, default values
 userCrude.config({
@@ -129,6 +129,9 @@ userCrude.config({
     // Default item to limit to on pagination.
     paginateLimit: 6,
 });
+
+// Add crude routes to express
+userCrude.addRoutes(expressApp);
 ```
 
 **[ [⬆] ](#TOC)**
